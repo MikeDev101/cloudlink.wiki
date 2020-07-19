@@ -4,6 +4,8 @@ Server.py is a standalone program that can run out-of-the-box, ready to go with 
 
 Simply run the program (double clicking the file on windows, or running from the terminal).
 
+## Server not working?
+It's probably a issue with your python environment. Try installing `asyncio` and `websockets` using `pip3`. Also try checking `json` for good measure. If that's not fixing the problem, try checking for a program that might be using port 3000, and either (A) close the program or (B) change the 'PORT' variable to a valid, available port on the host machine.
 
 ## Exposing the server to the web
 
