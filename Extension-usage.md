@@ -27,7 +27,7 @@ The connected? block is a boolean, which returns true/false if the engine is con
 This command block begins establishing a connection to the defined websocket server in the url box. Simply input a valid CloudLink server URL using the wss:// protocol and run the block. Please note that this block will run the next block regardless of how long it takes to connect, or if it connects at all. If you want your code to wait until the server connects, or until the connection attempt fails, use a if/else block with:
 
 `
-wait until <<Connected?> or <(Status) = "Disconnected, ERR">>;
+wait until <<Connected?> or <(Status) = 4>>;
 if <not<Connected?>> {
 Say [Oops! We failed to connect.] for [3] seconds;
 } else {
