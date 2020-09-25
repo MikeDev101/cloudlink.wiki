@@ -12,8 +12,7 @@ The status block is a reporter block, which returns the engine's status. It outp
 | 1 | Establishing connection |
 | 2 | Connected, OK |
 | 3 | Disconnected OK |
-| 4 | Disconnected, Server-side connection closed |
-| 5 | Disconnected, Lost connection/unable to establish a connection |
+| 4 | Disconnected, Server-side connection closed, Lost connection, or unable to establish a connection |
 
 # Connected Users
 This reporter block returns a primitive array list containing all of the users connected to the server. Your username will be added to the list when you use the "set name as my username" block.
