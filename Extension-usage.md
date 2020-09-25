@@ -6,12 +6,13 @@ This reporter block returns the data received from the server whenever someone u
 
 # Status
 The status block is a reporter block, which returns the engine's status. It outputs a value in this table of values.
-| Code | Details |
+| Value | Details |
 |----------------|----------------|
-| Ready | The default value when the engine starts up. |
-| Connected | Returned if the engine is OK and the connection to the server is alive. |
-| Disconnected, OK | Returned if the engine is OK and the connection to the server has been safely terminated. |
-| Disconnected, ERR | Returned if there was an error in the engine, or if there was an error with the server/during disconnect/etc. |
+| 0 | Ready, OK |
+| 1 | Connected, OK |
+| 2 | Disconnected OK |
+| 3 | Disconnected, Server-side connection closed |
+| 4 | Disconnected, Lost connection/unable to establish a connection |
 
 # Connected Users
 This reporter block returns a primitive array list containing all of the users connected to the server. Your username will be added to the list when you use the "set name as my username" block.
@@ -27,7 +28,7 @@ This command block begins establishing a connection to the defined websocket ser
 
 `
 wait until <<Connected?> or <(Status) = "Disconnected, ERR">>;
-if <Status = "Disconnected, ERR"> {
+if <not<Connected?>> {
 Say [Oops! We failed to connect.] for [3] seconds;
 } else {
 Say [Connected!] for [3] seconds;
