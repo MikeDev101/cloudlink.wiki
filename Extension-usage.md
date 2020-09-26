@@ -21,25 +21,16 @@ This reporter block returns a primitive array list containing all of the users c
 This reporter block returns the current username set for your client on the server. This value is written once every server connection, so pick a nice username before running the "set [a name] as my username" block.
 
 # Connected?
-The connected? block is a boolean, which returns true/false if the engine is connected to a server or not.
+The "Connected?" block is a boolean, which returns true/false if the engine is connected to a server or not.
 
 # Got New Data (Global)?
-The got new data (global)? block is a boolean, which returns true/false if the engine has got new data from the global data stream. This can be very useful for implementing wait commands for requests two/from a server. This value can be reset back to false by using the Reset Got New Data (Global) block.
+The "Got New Data (Global)?" block is a boolean, which returns true/false if the engine has got new data from the global data stream. This can be very useful for implementing wait commands for requests two/from a server. This value can be reset back to false by using the Reset Got New Data (Global) block.
 
 # Got New Data (Private)?
-The got new data (private)? block is a boolean, which returns true/false if the engine has got new data from the private data stream. This can be very useful for implementing wait commands for requests two/from a server. This value can be reset back to false by using the Reset Got New Data (Private) block.
+The "Got New Data (Private)?" block is a boolean, which returns true/false if the engine has got new data from the private data stream. This can be very useful for implementing wait commands for requests two/from a server. This value can be reset back to false by using the Reset Got New Data (Private) block.
 
 # Connect to [ws://localhost:3000/]
-This command block begins establishing a connection to the defined websocket server in the url box. Simply input a valid CloudLink server URL using the wss:// protocol and run the block. Please note that this block will run the next block regardless of how long it takes to connect, or if it connects at all. If you want your code to wait until the server connects, or until the connection attempt fails, use a if/else block with:
-
-`
-wait until <<Connected?> or <(Status) = 4>>;
-if <not<Connected?>> {
-Say [Oops! We failed to connect.] for [3] seconds;
-} else {
-Say [Connected!] for [3] seconds;
-};
-`
+This command block begins establishing a connection to the defined WebSocket server in the URL box. Simply input a valid CloudLink server URL using the wss:// protocol and run the block. Please note that this block will run the next block regardless of how long it takes to connect, or if it connects at all. Use this block with the "connected?" boolean and the "status" reporter to detect if a connection is successful or not.
 
 # Send [thing] (Global)
 This command block sends data inserted into the text box into the global data stream. This block will update the value of the "Socket Data (Global)" reporter on all clients connected to the server. This block can accept strings, numbers, and special characters without restrictions.
@@ -51,7 +42,10 @@ This command block sends data inserted into the text box into the defined userna
 This command block binds a username inserted into the text box to your client and adds the name to the "Connected users" reporter list. By running this block, this enables private data streams on your client, until you disconnect. You won't be able to access the private data streams unless you define a username for your client.
 
 # Reset Got New Data (Global)
-This block resets the value of the Got New Data (Global)? reporter boolean.
+This block resets the value of the "Got New Data (Global)?" reporter boolean.
 
 # Reset Got New Data (Private)
-This block resets the value of the Got New Data(Private)? reporter boolean. 
+This block resets the value of the "Got New Data(Private)?" reporter boolean. 
+
+# Refresh User List
+This block sends a request to the server, which causes the "Connected Users" list to be refreshed. This can be used to check for a live connection or to diagnose disconnects.
