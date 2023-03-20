@@ -1,3 +1,3 @@
-We've moved our Documentation page!
+Welcome back!
 
-See [here](https://hackmd.io/G9q1kPqvQT6NrPobjjxSgg) for our docs!
+This documentation wiki is still a work-in-progress for the 0.2.0 release.
