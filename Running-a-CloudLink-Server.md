@@ -163,3 +163,14 @@ This event will execute whenever a client disconnects. This is protocol-specific
 async def protocol_disconnect(client):
     print(client, "Disconnected...")
 ```
+
+## Sending messages to clients
+
+### `server.send_packet(obj, message)`
+You can use this function to send a message to a single client, or a list/set of clients.
+
+### `server.send_packet_unicast(client, message)`
+This variant will only send a message to a single client.
+
+### `server.send_packet_multicast(clients, message)`
+This variant will only send a message to a list/set of multiple clients.
