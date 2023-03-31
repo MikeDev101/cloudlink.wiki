@@ -42,6 +42,6 @@ Adding this chunk of code to your basic server (before calling `server.run`) wil
 ```python
 # Example command - client sends { "cmd": "foo" } to the server, this function will execute
 @server.on_command(cmd="foo", schema=clpv4.schema)
-    async def foobar(client, message):
-        print("Foobar!")
+async def foobar(client, message):
+    print("Foobar!")
 ```
