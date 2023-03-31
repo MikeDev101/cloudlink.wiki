@@ -9,4 +9,4 @@ As of 10.3.2022, these mods have not been updated to support Cloudlink 4:
 - [Ogadaki's Adacraft (Beta)](https://beta.adacraft.org/studio/)
 
 Cloudlink is also available as a Python module bundled with the Cloudlink Server.
-[A browser-friendly version of Cloudlink is available, it's called CLJS.](https://github.com/williamhorning/archives/tree/main/cloudlink)
+[A browser-friendly version of Cloudlink is available, it's called CLJS.](https://github.com/williamhorning/utils/tree/main/packages/cloudlink)
