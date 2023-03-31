@@ -165,7 +165,6 @@ async def protocol_disconnect(client):
 ```
 
 ## Sending messages to clients
-
 ### `server.send_packet(obj, message)`
 You can use this function to send a message to a single client, or a list/set of clients.
 
@@ -174,3 +173,7 @@ This variant will only send a message to a single client.
 
 ### `server.send_packet_multicast(clients, message)`
 This variant will only send a message to a list/set of multiple clients.
+
+## Disconnecting clients
+### `server.close_connection(obj, code=1000, reason="")`
+You can use this function to disconnect a single client or a list/set of clients.
