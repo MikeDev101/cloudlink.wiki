@@ -22,7 +22,7 @@ server = server()
 
 # Set logging level
 server.logging.basicConfig(
-    level=cl.logging.INFO # See python's logging library for details on logging levels.
+    level=server.logging.INFO # See python's logging library for details on logging levels.
 )
 
 # Load protocols
