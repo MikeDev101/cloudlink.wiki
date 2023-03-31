@@ -34,11 +34,43 @@ server.run(ip="127.0.0.1", port=3000)
 ```
 
 ## Securing your server
-If you plan on hosting a server to the public, it is recommended to enable SSL for secure websockets. Simply generate a SSL certificate and private key pair using any tool of your choosing (I recommend using Let's Encrypt CertBot), and call upon `server.enable_ssl`. Once SSL support is enabled, you will connect to the server using `wss://your.server.hostname:port/`. You will no longer be able to connect to the server using insecure websockets.
+If you plan on hosting a server for the public, it is recommended to enable SSL for secure websockets. Simply generate an SSL certificate and private key pair using any tool of your choosing (I recommend using Let's Encrypt CertBot), and call upon `server.enable_ssl`. Once SSL support is enabled, you will connect to the server using `wss://your.server.hostname:port/`. You will no longer be able to connect to the server using insecure websockets.
 
 ```python
 server.enable_ssl(certfile="cert.pem", keyfile="privkey.pem")
 ```
+
+## Reconfiguring your server
+There are various configuration settings you can change.
+
+### `server.max_clients`
+Integer, Default: -1 (Unlimited).
+
+Set this value to an integer number to limit the maximum number of clients that can connect, regardless of protocol. Leaving the default value, -1, will allow as many clients as (reasonably) possible.
+
+### `clpv4.warn_if_multiple_username_matches`
+Boolean, Default: True.
+
+If True, the server will warn users if they are resolving multiple clients for a username search.
+
+### `clpv4.enable_motd`
+Boolean, Default: False.
+
+If True, whenever a client sends the handshake command or whenever the client's protocol is identified, the server will send the Message-Of-The-Day from whatever value motd_message is set to.
+
+### `clpv4.motd_message`
+String, Default: Blank string.
+
+If enable_mod is True, this string will be sent as the server's Message-Of-The-Day.
+
+### `clpv4.real_ip_header`
+String, Default: None.
+
+If you use CloudLink behind a tunneling service or reverse proxy, set this value to whatever IP address-fetching request header to resolve valid IP addresses. When set to None, it will utilize the host's incoming network for resolving IP addresses.
+
+Examples include:
+* `x-forwarded-for`
+* `cf-connecting-ip`
 
 # Expanding functionality
 CloudLink server comes with support for extending its functionality through decorators and classes. A collection of these various decorator functions are referred to as "extensions" or "plugins".
