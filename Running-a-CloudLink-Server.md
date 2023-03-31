@@ -72,6 +72,11 @@ Examples include:
 * `x-forwarded-for`
 * `cf-connecting-ip`
 
+### `server.suppress_websocket_logs`
+Boolean, Default: True
+
+When True, the server will suppress logging messages relating to the underlying websocket engine, as well as any asyncio-related logging messages. The only messages that will appear in logs will be errors.
+
 # Expanding functionality
 CloudLink server comes with support for extending its functionality through decorators and classes. A collection of these various decorator functions are referred to as "extensions" or "plugins".
 
@@ -85,4 +90,76 @@ async def foobar(client, message):
     print("Foobar!")
 ```
 
-## 
+## Exception handling
+### Invalid Command
+This exception is raised when a client sends an invalid command for a protocol.
+```python
+@server.on_exception(exception_type=server.exceptions.InvalidCommand, schema=clpv4.schema)
+async def invalid_command(client, details):
+    print(client, "sent an invalid command", details)
+```
+
+### Disabled Command
+This exception is raised when a client sends a disabled command for a protocol.
+```python
+@server.on_disabled_command(schema=clpv4.schema)
+async def disabled_command(client, details):
+    print(client, "sent a disabled command", details)
+```
+
+### JSON error
+This exception is raised when a client sends invalid/malformed JSON.
+```python
+@server.on_exception(exception_type=server.exceptions.JSONError, schema=clpv4.schema)
+async def json_exception(client, details):
+    print(client, details)
+```
+
+### Empty message
+This exception will be raised when a client sends an empty message after their protocol has been identified.
+```python
+@server.empty_message(exception_type=server.exceptions.EmptyMessage, schema=clpv4.schema)
+async def empty_message(client, details):
+    print(client, details)
+```
+
+## Events
+### Client connected
+This event will fire whenever a client connects, regardless of protocol.
+```python
+@server.on_connect
+async def on_connect(client):
+    print(client, "Connected!")
+```
+
+### Client disconnected
+This event will fire whenever a client disconnects, regardless of protocol.
+```python
+@server.on_disconnect
+async def on_disconnect(client):
+    print(client, "Disconnected!")
+```
+
+### Client error
+This event will fire when an error has occurred, regardless of protocol.
+```python
+@server.on_error
+async def on_error(client, errors):
+    print(client, "encountered an error(s)", errors)
+```
+
+### Client protocol identified
+This event will fire when the server identifies a client's protocol. This event will fire only once per connection.
+```python
+@server.on_protocol_identified(schema=clpv4.schema)
+async def protocol_identified(client):
+    print(client, "is using protocol", clpv4.schema)
+```
+
+### Client protocol-specific disconnect
+This event will execute whenever a client disconnects. This is protocol-specific.
+```python
+@server.on_protocol_disconnect(schema=clpv4.schema)
+async def protocol_disconnect(client):
+    print(client, "Disconnected...")
+```
