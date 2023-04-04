@@ -11,23 +11,26 @@ Each JSON message will have no more than these root keys:
 
 ```js
 {
-    "cmd": String, // Required for all commands, The CL Protocol command to execute.
-    "val": [ // Command-specific. Not required for some commands.
+    "cmd": String,             // Required for all commands, The CL Protocol command to execute.
+    "val": [                   // Command-specific. Not required for some commands.
         String,
         Integer,
         Boolean,
-        Object, // Dictionary in Python terms
+        List,
+        Object,                // Dictionary in Python terms
         Float
     ],
-    "mode": String, // Only used for server to client ulist command
-    "name": String, // Required for variable-related commands.
-    "id": String, // Required for direct or private message commands.
-    "relay": String, // Optional, same as id, but will relay the entire packet instead. UPLv2.2 specific.
-    "listener": String // Optional, attach to message to get a response.
-    "rooms": [ // Optional for client to server messages, required for server to client messages if a client is linked to rooms
+    "mode": String,            // Only used for server to client ulist command
+    "name": String,            // Required for variable-related commands.
+    "id": String,              // Required for direct or private message commands.
+    "relay": String,           // Optional, same as id, but will relay the entire packet instead. Will only work on servers 0.2.0 or newer.
+    "listener": String         // Optional, attach to message to get a response.
+    "rooms": [                 // Optional for client to server messages, required for server to client messages if a client is linked to rooms
         String,
-        List // List of strings
-    ]
+        List                   // List of strings
+    ],
+    "origin": Object,          // User object of originating client, only used with private messages or the direct command.
+    "details": String          // For error messages only. It's value is a description of what went wrong and how to fix the error.
 }
 ```
 
@@ -38,7 +41,7 @@ When a client connects to a CloudLink server, it is recommended that the first m
 ```js
 {
     "cmd": "handshake",
-    "listener": String // Optional
+    "listener": String         // Optional
 }
 ```
 
@@ -70,8 +73,8 @@ When a client connects to a CloudLink server, it is recommended that the first m
 {
     "cmd": "client_obj",
     "val": {
-        "id": String, // Snowflake ID
-        "uuid": String // UUID
+        "id": String,          // Snowflake ID
+        "uuid": String         // UUID
     }
 }
 ```
@@ -80,7 +83,7 @@ When a client connects to a CloudLink server, it is recommended that the first m
 {
     "cmd": "ulist",
     "mode": "set",
-    "val": [], // List of user objects, following the same format as client_obj
+    "val": [],                 // List of user objects, following the same format as client_obj
     "rooms": "default"
 }
 ```
@@ -96,14 +99,126 @@ When a client connects to a CloudLink server, it is recommended that the first m
 ```
 Afterwards, the client does not need to send the `handshake` command during the remainder of the websocket connection.
 
-## `setid`: Setting a username and enabling private/direct messages
+## `gmsg`: Global messages
+This command broadcasts a message to everyone in your currently linked rooms (defaults to a single room: "default").
+
+*Request*
+```js
+{
+    "cmd": "gmsg",
+    "val": [                   // Whatever you would like to broadcast
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+    "listener": String         // Optional
+}
+```
+
+*Responses*
+
+If you specified a listener in your message, the server will broadcast this message to all clients (excluding yours):
+```js
+{
+    "cmd": "gmsg",
+    "val": [                   // Whatever you broadcasted
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+}
+```
+
+Afterwards, it will return with the same message with your listener.
+```js
+{
+    "cmd": "gmsg",
+    "val": [                   // Whatever you broadcasted
+        String,
+        Integer,
+        Boolean,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+    "listener": String
+}
+```
+
+If you didn't specify a listener in your message, you will receive the exact same message as every other client.
+
+## `gvar`: Global variables
+This command broadcasts a variable to everyone in your currently linked rooms (defaults to a single room: "default").
+
+*Request*
+```js
+{
+    "cmd": "gvar",
+    "name": String             // Variable name
+    "val": [                   // Whatever you would like to broadcast
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+    "listener": String         // Optional
+}
+```
+
+*Responses*
+
+If you specified a listener in your message, the server will broadcast this message to all clients (excluding yours):
+```js
+{
+    "cmd": "gvar",
+    "name": String             // Variable name
+    "val": [                   // Whatever you broadcasted
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+}
+```
+
+Afterwards, it will return with the same message with your listener.
+```js
+{
+    "cmd": "gvar",
+    "name": String             // Variable name
+    "val": [                   // Whatever you broadcasted
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+    "listener": String         // Optional
+}
+```
+
+If you didn't specify a listener in your message, you will receive the exact same message as every other client.
+
+
+## `setid`: Setting username
 Before you can utilize `link`, `unlink`, `pmsg`, `pvar`, `direct`, or `relay` commands, you will need to set a username for your client.
 
 *Request*
 ```js
 {
     "cmd": "setid",
-    "val": String // Username
+    "val": String             // Username,
+    "listener": String        // Optional
 }
 ```
 
@@ -114,9 +229,9 @@ Before you can utilize `link`, `unlink`, `pmsg`, `pvar`, `direct`, or `relay` co
     "cmd": "ulist",
     "mode": "add",
     "val": {
-        "id": String, // Your Snowflake ID
-        "username": String, // Your Username
-        "uuid": String // Your UUID
+        "id": String,         // Your Snowflake ID
+        "username": String,   // Your Username
+        "uuid": String        // Your UUID
     },
     "rooms": "default"
 }
@@ -127,7 +242,7 @@ Before you can utilize `link`, `unlink`, `pmsg`, `pvar`, `direct`, or `relay` co
 {
     "cmd": "ulist",
     "mode": "set",
-    "val": [] // List of user objects, which will include your updated user object
+    "val": []                 // List of user objects, which will include your updated user object
     "rooms": "default"
 }
 ```
@@ -141,3 +256,186 @@ Before you can utilize `link`, `unlink`, `pmsg`, `pvar`, `direct`, or `relay` co
     "listener": String
 }
 ```
+
+## `pmsg`: Private messages
+`pmsg` is similar to `gmsg`, but it allows you to send a message to a specific client, or a series of clients. This comes with security and speed benefits. Unlike `direct`, this message respects rooms, and requires your recipient(s) to be in the same room(s) as your client.
+
+For any private command, you can specify a single string username/snowflake ID/UUID to select a client.
+You can also specify a list of string usernames/snowflake IDs/UUIDs.
+For compatibility between differing server languages, it is suggested to specify a user object instead.
+
+*Request*
+```js
+{
+    "cmd": "pmsg",
+    "id": [
+        String,                // Username/Snowflake ID/UUID of the client to send to
+        Object,                // Complete user object
+        List                   // Collection of Strings or User Objects
+    ],
+    "val": [                   // Whatever you would like to broadcast
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+    "listener": String         // Optional
+}
+```
+
+*Response*
+1. Each recipient will receive your message excluding a listener. It will include the `origin` key containing a copy of your client's user object.
+```js
+{
+    "cmd": "pmsg",
+    "origin": Object,          // Your client object
+    "val": [                   // Whatever you broadcasted
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+}
+```
+
+2. Upon successful sending, the server will return to you with a statuscode.
+```js
+{
+    "cmd": "statuscode",
+    "code": "I:100 | OK",
+    "code_id": 100,
+    "listener": String
+}
+```
+
+## `pvar`: Private variables
+`pvar` is similar to `gvar`, but it allows you to send a variable to a specific client, or a series of clients. This comes with security and speed benefits. Unlike `direct`, this message respects rooms, and requires your recipient(s) to be in the same room(s) as your client.
+
+For any private command, you can specify a single string username/snowflake ID/UUID to select a client.
+You can also specify a list of string usernames/snowflake IDs/UUIDs.
+For compatibility between differing server languages, it is suggested to specify a user object instead.
+
+*Request*
+```js
+{
+    "cmd": "pvar",
+    "name": String,            // Variable name
+    "id": [
+        String,                // Username/Snowflake ID/UUID of the client to send to
+        Object,                // Complete user object
+        List                   // Collection of Strings or User Objects
+    ],
+    "val": [                   // Whatever you would like to broadcast
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+    "listener": String         // Optional
+}
+```
+
+*Response*
+1. Each recipient will receive your message excluding a listener. It will include the `origin` key containing a copy of your client's user object.
+```js
+{
+    "cmd": "pvar",
+    "name": String,            // Variable name
+    "origin": Object,          // Your client object
+    "val": [                   // Whatever you broadcasted
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+}
+```
+
+2. Upon successful sending, the server will return to you with a statuscode.
+```js
+{
+    "cmd": "statuscode",
+    "code": "I:100 | OK",
+    "code_id": 100,
+    "listener": String
+}
+```
+
+## `direct`: Unconditional private messages
+This command is identical to `pmsg`, however, it will send messages regardless of rooms. All that is required is that your message's recipient(s) must be connected during transit.
+
+*Request*
+```js
+{
+    "cmd": "direct",
+    "id": [
+        String,                // Username/Snowflake ID/UUID of the client to send to
+        Object,                // Complete user object
+        List                   // Collection of Strings or User Objects
+    ],
+    "val": [                   // Whatever you would like to broadcast
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+    "listener": String         // Optional
+}
+```
+
+*Response*
+1. Each recipient will receive your message excluding a listener. It will include the `origin` key containing a copy of your client's user object.
+```js
+{
+    "cmd": "direct",
+    "origin": Object,          // Your client object
+    "val": [                   // Whatever you broadcasted
+        String,
+        Integer,
+        Boolean,
+        List,
+        Object,                // Dictionary in Python terms
+        Float
+    ]
+}
+```
+
+2. Upon successful sending, the server will return to you with a statuscode.
+```js
+{
+    "cmd": "statuscode",
+    "code": "I:100 | OK",
+    "code_id": 100,
+    "listener": String
+}
+```
+
+# Statuscodes / Errors
+```js
+{
+    "cmd": "statuscode",
+    "code": String,            // Human readable error code (Also for compatibility with older CL projects)
+    "code_id": Integer,        // Code #
+    "details": String          // If the command specifies this key, this will provide a description of what went wrong, and how to fix your error.
+}
+```
+
+| Code # | Description                                                                                                                              |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 0      | Testing usage only.                                                                                                                      |
+| 1      | Echo usage only.                                                                                                                         |
+| 100    | The request has been processed successfully.                                                                                             |
+| 101    | A syntax error has occurred.                                                                                                             |
+| 102    | A value in the request has an invalid/incompatible datatype.                                                                             |
+| 103    | The ID/IDs specified in the "id" key did not resolve any clients.                                                                        |
+| 104    | The ID/IDs specified in the "id" key found more than one result. Only occurs if the server is configured to warn about multiple matches. |
