@@ -439,3 +439,14 @@ This command is identical to `pmsg`, however, it will send messages regardless o
 | 102    | A value in the request has an invalid/incompatible datatype.                                                                             |
 | 103    | The ID/IDs specified in the "id" key did not resolve any clients.                                                                        |
 | 104    | The ID/IDs specified in the "id" key found more than one result. Only occurs if the server is configured to warn about multiple matches. |
+| 105    | Generic error message when the server encounters an internal error. See logs for details.                                                |
+| 106    | The server received an empty packet.                                                                                                     |
+| 107    | The client attempted to set it's username, but it's username was already set.                                                            |
+| 108    | The server understood the request, but refused to process it.                                                                            |
+| 109    | The client sent an invalid command.                                                                                                      |
+| 110    | The client sent a command that was disabled.                                                                                             |
+| 111    | The client attempted to use a command that requires setting a username.                                                                  |
+| 112    | A username conflict has occurred.                                                                                                        |
+| 113    | The client sent a request that was too large.                                                                                            |
+| 114    | The client sent incorrectly formatted / corrupt JSON.                                                                                    |
+| 115    | The client attempted to access a room that was not previously joined.                                                                    |
