@@ -167,21 +167,29 @@ async def protocol_disconnect(client):
 ## Sending messages to clients
 ### `server.send_packet(obj, message)`
 You can use this function to send a message to a single client, or a list/set of clients.
+
+#### Arguments
 * obj- Set of client objects or a single client object.
 * message - Dictionary or string. Contains the message to unicast or multicast.
 
 ### `server.send_packet_unicast(client, message)`
 This variant will only send a message to a single client.
+
+#### Arguments
 * client - A client object.
 * message - Dictionary or string. Contains the message to unicast.
 
 ### `server.send_packet_multicast(clients, message)`
 This variant will only send a message to a list/set of multiple clients.
+
+#### Arguments
 * clients - A set of client objects.
 * message - Dictionary or string. Contains the message to multicast.
 
 ### `clpv4.send_statuscode(client, code, details=None, message=None, val=None)`
 This will send a CloudLink statuscode to a client.
+
+#### Arguments
 * client - A client object.
 * code - Tuple. Specific statuscodes can be obtained by using an attribute of `clpv4.statuscodes`. 
 * details - String (Optional). If provided, it will allow you to provide a client with details on what went wrong, or how to fix an error.
@@ -191,6 +199,52 @@ This will send a CloudLink statuscode to a client.
 ## Disconnecting clients
 ### `server.close_connection(obj, code=1000, reason="")`
 You can use this function to disconnect a single client or a list/set of clients.
+
+#### Arguments
 * obj - Set of client objects or a single client object.
 * code - Integer. Defaults to 1000 (Normal close).
 * Reason - String. Defaults to a blank string. Provides a message to the client when the connection is closed.
+
+# Extras
+### `clpv4.generate_user_object(obj)`
+Creates an `origin` value for messages similar to `pmsg`, `pvar`, or `direct`.
+
+#### Arguments
+* obj - A client object.
+
+#### Returns
+*If the client object has a username set...*
+```js
+{
+    "id": String,
+    "username": String,
+    "uuid": String
+}
+```
+
+*Otherwise...*
+```js
+{
+    "id": String,
+    "uuid": String
+}
+```
+
+# Client/Room management
+In CloudLink, each client is a unique object, and upon connection, each client subscribes to the `default` room. Clients may change rooms at any time, but this requires configuration. These functions make this possible. Using these functions, you may implement custom client/room management functionality.
+
+## Clients manager
+
+### Methods
+* 
+
+### Exceptions
+All exceptions are subclasses of `clients_manager.exceptions`.
+* `ClientDoesNotExist` - This exception is raised when a client object does not exist.
+* `ClientAlreadyExists` - This exception is raised when attempting to add a client object that is already present.
+* `ClientUsernameAlreadySet` - This exception is raised when a client attempts to set their friendly username, but it was already set.
+* `ClientUsernameNotSet` - This exception is raised when a client object has not yet set it's friendly username.
+* `NoResultsFound` - This exception is raised when there are no results for a client search request.
+* `ProtocolAlreadySet` - This exception is raised when attempting to change a client's protocol.
+
+## Rooms manager
