@@ -167,13 +167,30 @@ async def protocol_disconnect(client):
 ## Sending messages to clients
 ### `server.send_packet(obj, message)`
 You can use this function to send a message to a single client, or a list/set of clients.
+* obj- Set of client objects or a single client object.
+* message - Dictionary or string. Contains the message to unicast or multicast.
 
 ### `server.send_packet_unicast(client, message)`
 This variant will only send a message to a single client.
+* client - A client object.
+* message - Dictionary or string. Contains the message to unicast.
 
 ### `server.send_packet_multicast(clients, message)`
 This variant will only send a message to a list/set of multiple clients.
+* clients - A set of client objects.
+* message - Dictionary or string. Contains the message to multicast.
+
+### `clpv4.send_statuscode(client, code, details=None, message=None, val=None)`
+This will send a CloudLink statuscode to a client.
+* client - A client object.
+* code - Tuple. Specific statuscodes can be obtained by using an attribute of `clpv4.statuscodes`. 
+* details - String (Optional). If provided, it will allow you to provide a client with details on what went wrong, or how to fix an error.
+* message - Dictionary (Optional). Provide the `message` argument from a callback to detect listeners.
+* val - Any (Optional). Adds the `val` key to the statuscode. Use if you need to return info for a specific statuscode (ex. returning a message)
 
 ## Disconnecting clients
 ### `server.close_connection(obj, code=1000, reason="")`
 You can use this function to disconnect a single client or a list/set of clients.
+* obj - Set of client objects or a single client object.
+* code - Integer. Defaults to 1000 (Normal close).
+* Reason - String. Defaults to a blank string. Provides a message to the client when the connection is closed.
