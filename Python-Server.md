@@ -1,10 +1,5 @@
 **Work in progress!**
 
-# Getting started
-To get started with a CloudLink server, you'll need to grab the latest version from this repo. Go to the `code` tab in this repo, go to the `code` menu on the right, and click on `Download ZIP`. After that, extract the ZIP file to a convenient location.
-
-![downloading-the-latest-version.png](https://user-images.githubusercontent.com/12957745/229155580-4bc0197f-e530-453a-a1e3-c2f7ca294367.png)
-
 # Server basics
 Below is an example of setting up a barebones server. This implements the CL4 protocol and Scratch cloud variables protocol. When connecting to the server, it will only allow you to connect on the same machine on `ws://127.0.0.1:3000`.
 
