@@ -1,4 +1,5 @@
 **Work in progress!**
+This documentation is exclusively for the Python 0.2.0 server. 
 
 # Server basics
 Below is an example of setting up a barebones server. This implements the CL4 protocol and Scratch cloud variables protocol. When connecting to the server, it will only allow you to connect on the same machine on `ws://127.0.0.1:3000`.
