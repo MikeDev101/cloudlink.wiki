@@ -2,6 +2,9 @@
 
 It is assumed that you have knowledge of how to program in Scratch. If you don't, what are you even doing here?
 
+# Need to run multiple threads?
+Check this out: [TermOfficial/cloudlink-multithread-example](https://github.com/TermOfficial/cloudlink-multithread-example)
+
 # Some sample scripts
 ## Managing connections
 To make a connection:
