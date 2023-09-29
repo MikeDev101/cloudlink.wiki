@@ -7,6 +7,8 @@ this wiki will be updated to reflect these changes.
 > 
 > This documentation wiki is still a work in progress.
 
+[Join our Discord server](https://discord.com/invite/b2Sxf36SSN) to get help, share/view projects, get updates, and more!
+
 ## (Python only) Need older documentation?
 As always, I have shared older copies of documentation as follows:
 
