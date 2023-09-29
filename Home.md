@@ -5,7 +5,7 @@ _Quick disclaimer_, I'm terrible with writing documentation, so a lot of this wi
 
 > **Under construction!**
 > 
-> This documentation wiki is still a work in progress as CloudLink 0.2.0 gets finalized.
+> This documentation wiki is still a work in progress.
 
 ## Need older documentation?
 As always, I have shared older copies of documentation as follows:
