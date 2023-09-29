@@ -36,11 +36,16 @@ Each JSON message will have no more than these root keys:
 
 ## `handshake`: Starting up connections
 When a client connects to a CloudLink server, it is recommended that the first message to be sent client to server is the `handshake` command.
+For future use, it is recommended to include metadata regarding your client's version info.
 
 *Request*
 ```js
 {
     "cmd": "handshake",
+    "val": {
+        "language": String,    // Python, JavaScript, Golang, etc.
+        "version": String,     // Example: 0.2.0
+    },
     "listener": String         // Optional
 }
 ```
